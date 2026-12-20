@@ -1,0 +1,53 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Air Quality Intelligence · Алматы</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09131d;color:#eef5fc;font:15px Arial}main,nav{max-width:1160px;margin:auto;padding:0 4%}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{height:74px;font-weight:bold}header{border-bottom:1px solid #253341}a{color:#64e3ce;text-decoration:none}h1{font-size:clamp(30px,4vw,46px);letter-spacing:-1.6px;margin:12px 0}h2{font-size:21px}small,p,label{color:#9eb1c6;font-size:14px;line-height:1.6}section,button,select{background:#111f2e;color:inherit;border:1px solid #27394a;border-radius:17px;padding:22px}select{font-size:14px;padding:10px;border-radius:9px}button,select{cursor:pointer}button{text-align:left;font-size:16px;flex:1;position:relative;overflow:hidden}button:hover,button.on{border-color:#5ae2cb;background:#103038}strong{display:block;font-size:33px;margin:13px 0 6px}section{margin:20px 0}b,em{color:#65e7cf;font-style:normal}i{color:#ffb66c;font-style:normal}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:14px 6px;border-bottom:1px solid #293849}td:first-child,th:first-child{text-align:left}th{color:#99aec5;font-size:13px}canvas{display:block;width:100%;height:284px;touch-action:pan-y}input{width:100%;accent-color:#55dcca}#cards{display:grid;grid-template-columns:repeat(3,1fr)}#cards button:after{content:'';position:absolute;right:-35px;top:-55px;width:138px;height:138px;background:repeating-radial-gradient(ellipse,#71d9cf44 0 1px,transparent 2px 8px);border-radius:100%;transform:skew(24deg)}@media(max-width:620px){section,button{padding:12px}#cards{gap:5px}strong{font-size:21px}small,td,th{font-size:12px}#cards button:after{display:none}nav{font-size:13px}}
+nav{height:auto;min-height:76px;padding-block:16px}nav a{color:#adbed0;padding:8px}nav a.active{color:#63edce;border-bottom:2px solid}#board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile{background:linear-gradient(115deg,#152839,#101e2c);border:1px solid #263c50;border-radius:16px;padding:20px}.tile svg{width:100%;height:40px}.tile strong{font-size:32px}.tile b{color:var(--c)}#map{height:428px;position:relative;overflow:hidden;border-radius:12px;background:repeating-linear-gradient(90deg,#183448,#183448 1px,#102334 1px,#102334 48px)}#map img{position:absolute;filter:invert(1) hue-rotate(175deg) brightness(.82) saturate(.6)}.pin{position:absolute;padding:6px 9px;transform:translate(-50%,-50%);font-size:13px;border-radius:9px;white-space:nowrap;background:#243c51;border:1px solid #8ba9be}.pin.current{color:#06292a;background:#65e7cf}.pin:hover{z-index:5}#mapgrid{display:grid;grid-template-columns:1.75fr 1fr;gap:22px;margin-top:14px}#list button{display:flex;width:100%;justify-content:space-between;padding:13px 6px;border:none;border-bottom:1px solid #2c4051;border-radius:0;font-size:14px}#map a{position:absolute;bottom:0;right:0;background:#101d28;padding:4px;font-size:12px}#cards button{padding:14px}#switch{padding:14px 0}#switch input{margin:12px 0} @media(max-width:740px){#board{grid-template-columns:1fr 1fr;gap:8px}.tile{padding:12px}.tile strong{font-size:24px}#mapgrid{display:block}nav span{width:100%}#cards{grid-template-columns:1fr}#cards button{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}#cards strong{margin:0}#cards button:after{display:none}}
+#info{border-left:3px solid #18ad98;padding:12px;background:#829aac15;font-weight:bold}#plot{cursor:crosshair}input[type=checkbox]{accent-color:#19a492}body{background:#11111b;font-family:system-ui}header{background:#191925}section,button,select,.tile{background:#1c1c2b;border-color:#34344a;border-radius:10px}b,a,nav a.active{color:#bcabff}.tile{border-top:3px solid var(--c)}.tile strong{font-family:monospace}button.on{background:#363054;border-color:#ae95ff}@media(min-width:960px){header{position:fixed;inset:0 auto 0 0;width:206px}nav{flex-direction:column;align-items:stretch;padding:38px 24px}nav a{display:block;margin:24px 0}main{margin-left:206px}#home{display:grid;grid-template-columns:42% 1fr;gap:14px}#home[hidden]{display:none}#home>p{grid-column:1/-1}#home>section{grid-column:2;grid-row:1;margin:0}#board{grid-template-columns:1fr 1fr}#mapgrid{display:block}#list{display:none}.tile{padding:14px}}
+body,button,select,h1,h2,.tile strong{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+nav,nav a,.tile b,button,#info{font-weight:500}
+h1{font-size:clamp(27px,3.2vw,36px);letter-spacing:-.035em;font-weight:550}
+h2,nav span,strong,.tile strong{font-weight:550;letter-spacing:-.02em}
+strong,.tile strong{font-variant-numeric:tabular-nums}
+nav div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+nav a{font-size:14px;white-space:nowrap}
+nav a:hover{opacity:.8}
+[hidden]{display:none!important}
+body.stations #board,body.stations #home>p{display:none}
+body.stations #home{display:block}
+body.stations #list{display:block}
+#aboutPanel p{max-width:74ch;font-size:15px}
+@media(max-width:840px){nav{display:grid;grid-template-columns:1fr auto;gap:14px 4px}nav span{width:auto;font-size:13px}nav div{grid-area:2/1/3/3;justify-content:space-between;gap:2px}nav a{padding:6px 2px;font-size:clamp(12px,3.45vw,14px)}}
+@font-face{font-family:Manrope;src:url(manrope-latin-wght-normal.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Manrope;src:url(manrope-cyrillic-wght-normal.woff2) format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+body,button,select,h1,h2,.tile strong{font-family:Manrope,system-ui,sans-serif;font-weight:550}
+nav a,small,p,label,.pin{font-weight:550}
+nav span,h1,h2,strong,.tile strong,.tile b,nav a.active,#list b{font-weight:700}
+nav a,#list button,.pin{font-weight:650}
+#list{display:block}#list button{text-align:left;align-items:center;gap:6px;padding:10px 6px}
+#list small{display:block;font-size:12px}#list button.on{box-shadow:inset 3px 0 #27b69d;padding-left:10px}
+.pin{padding:5px 7px;min-width:37px;line-height:1.25}
+.pin.current{z-index:2}.pin:focus-visible{outline:3px solid #e99425}
+@media(max-width:450px){.pin{font-size:11px;padding:5px 4px}}
+
+#map button.pin{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1;height:30px;padding:0 8px;font-variant-numeric:tabular-nums;transform:translate(-50%,-50%);min-width:42px}
+#chartBox{position:relative}
+#dot,#tip{position:absolute;pointer-events:none;z-index:3}
+#dot{width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 4px #70b9ca40}
+#tip{background:#101f30;color:white;border:1px solid #476078;box-shadow:0 6px 22px #04122044;border-radius:12px;font-size:13px;padding:11px 14px;line-height:1.65;width:224px;max-width:calc(100% - 8px);font-variant-numeric:tabular-nums}
+#tip span{display:block;color:#b9cbe0;font-size:12px}#tip b{color:#71e4cc}#tip em{color:#ffbf78}
+</style>
+<header><nav><span><b>≋</b>　Air Quality Intelligence</span><div><a id=homeLink href="#overview">Табло</a> <a id=predLink href="#forecast">Прогноз</a> <a href="#stations">Станции</a> <a href="#about">О данных</a></div><a href="designs.html">Все варианты · 02</a></nav></header>
+<main><div class=row style="margin:35px 0 22px"><div><h1>Качество воздуха</h1><small id=date>Загрузка данных…</small></div><label>Станция　<select id=station></select></label></div>
+<div id=switch><input type=range id=slider min=0 aria-label="Конец периода"><small>Выберите час по архиву станции · время Алматы</small></div>
+<section id=aboutPanel hidden>
+<h2>Что показывает табло</h2><p>Здесь собраны архивные данные шести станций Алматы. Выберите станцию и передвиньте ползунок, чтобы посмотреть другой час. Время указано по Алматы.</p>
+<h2>Воздух и погода</h2><p>PM2.5 и PM10 — взвешенные частицы размером до 2,5 и 10 микрометров. CO — угарный газ. Концентрации приведены в микрограммах на кубический метр.</p>
+<p>Температура, влажность и скорость ветра рассчитаны <a href="https://open-meteo.com/">Open-Meteo</a> для координат станции. Карта показывает последнее доступное измерение каждой станции. Если вы выбрали другой час, он сохраняется для этой станции до перезагрузки страницы. Даты у станций различаются.</p>
+<h2>Как читать прогноз</h2><p>Каждая точка показывает, какую концентрацию модель предсказывала за сутки до указанного часа. На вкладке «Прогноз» включите «Показать измерения», чтобы увидеть фактические значения.</p>
+<a href="data.csv" download>Скачать архив прогнозов в CSV ↓</a></section><div id=home><div id=board></div><p>Линии показывают изменения за последние 24 часа. Погода — расчётные данные <a href="https://open-meteo.com/">Open-Meteo</a> по координатам станции.</p>
+<section><div class=row><h2>Станции Алматы</h2><select aria-label="Показатель карты" id=layer></select></div><small id=mapnote></small><div id=mapgrid><div id=map></div><div id=list></div></div></section></div>
+<div id=pred hidden><p id=issue></p><div id=cards class=row></div>
+<section><div class=row><h2 id=title></h2><select hidden aria-label="Модель" id=model></select></div>
+<div class=row><span><b>━ Прогноз</b>　<label><input id=fact type=checkbox style="width:auto"> Показать измерения</label></span><select id=range aria-label="Часы"><option value=24>24 часа</option><option value=48>48 часов</option><option value=168>7 дней</option><option value=720>30 дней</option></select></div>
+<div id=chartBox><canvas id=plot></canvas><span hidden id=dot></span><div id=tip role=tooltip hidden></div></div><div id=info></div><p>Коснитесь точки или наведите на неё курсор. Пропуски означают, что за эти часы нет данных.</p></section>
+</div></main><script src="app.js"></script></html>
